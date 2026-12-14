@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useEffect } from "react";
@@ -13,6 +14,7 @@ import {
   dateFormatter,
   toPersianDigits,
   toPersianPrice,
+  getTourDuration,
 } from "@/core/utils/formatters";
 import { useAddOrder } from "@/core/services/mutations";
 
@@ -42,7 +44,6 @@ function BasketPage() {
 
   useEffect(() => {
     if (user) {
-      console.log("birthDate:", user.birthDate);
       reset({
         firstName: user.firstName || "",
         lastName: user.lastName || "",
@@ -62,9 +63,6 @@ function BasketPage() {
     });
   };
 
-  console.log("User error:", userData.error);
-  console.log("Basket error:", tourData.error);
-
   if (userData.isPending || tourData.isPending) {
     return <p>در حال دریافت اطلاعات...</p>;
   }
@@ -77,9 +75,10 @@ function BasketPage() {
 
   if (!basket) return <EmptyBasket />;
 
-  const durationDays =
-    (new Date(basket.endDate) - new Date(basket.startDate)) /
-    (1000 * 60 * 60 * 24);
+  const duration = getTourDuration(
+    basket.startDate,
+    basket.endDate
+  );
 
   return (
     <>
@@ -179,7 +178,11 @@ function BasketPage() {
             <div className="flex justify-between">
               <h4 className="text-[24px] fw-600">تور {basket.title}</h4>
               <p>
-                {`${toPersianDigits(durationDays)} روز و ${toPersianDigits(durationDays - 1)} شب`}
+                {duration &&
+                Number.isFinite(duration.days) &&
+                duration.nights >= 0
+                  ? `${toPersianDigits(duration.days)} روز و ${toPersianDigits(duration.nights)} شب`
+                  : "مدت سفر نامشخص"}
               </p>
             </div>
 

@@ -22,7 +22,7 @@ function SendOtpForm({ setStep, setMobile, mobile, setCode, setIsLoginOpen }) {
             setStep(2);
           },
           onError: (error) => {
-            console.log("OTP Error:", error);
+
             toast.error(error?.response?.data?.message || "خطایی رخ داد");
           },
         },

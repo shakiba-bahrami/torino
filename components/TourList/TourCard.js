@@ -6,7 +6,7 @@ function TourCard({ tour }) {
   const tourSummary = getTourSummary(tour);
   return (
     <div className="w-full rounded-[10px] border-[1px] border-black/12">
-      <img src={tour.image} alt="" className="w-full h-[159px]" />
+      <img src={tour.image} alt="" className="w-full h-[159px] object-cover rounded-t-[10px]" />
       <h3 className="fw-400 text-[22px] text-black pr-[10px] pt-[10px]">
         {tour.title}
       </h3>

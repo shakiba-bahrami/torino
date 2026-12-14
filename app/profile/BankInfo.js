@@ -167,10 +167,15 @@ function BankInfo() {
             {toPersianDigits(userData?.payment?.debitCard_code) || "ــــــــ"}
           </p>
 
-          <p>شماره شبا</p>
-          <p className="fw-600 text-[14px] break-all min-w-0 text-left">
-            {toPersianDigits(userData?.payment?.shaba_code) || "ــــــــ"}
-          </p>
+          <p className="col-span-2 lg:col-span-1">
+  شماره شبا
+</p>
+<p
+  dir="ltr"
+  className="col-span-2 lg:col-span-1 fw-600 text-[13px] lg:text-[12px] min-w-0 break-all text-left"
+>
+  {userData?.payment?.shaba_code || "ــــــــ"}
+</p>
 
           <p>شماره حساب</p>
           <p className="fw-600 text-[14px] text-left">

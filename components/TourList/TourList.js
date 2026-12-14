@@ -17,7 +17,7 @@ function TourList({ toursData }) {
         همه تور ها
       </h2>
 
-      <div className="grid grid-cols-[repeat(auto-fit,minmax(220px,1fr))] gap-6 mt-[20px]">
+      <div className="grid grid-cols-[repeat(auto-fill,minmax(220px,1fr))] gap-6 mt-[20px]">
         {toursData.slice(0, visibleToursCount).map((tour) => (
           <TourCard key={tour.id} tour={tour} />
         ))}

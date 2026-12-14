@@ -10,8 +10,6 @@ import { WiHorizonAlt } from "react-icons/wi";
 import { fleetVehicle } from "@/core/constants/fleetVehicle";
 
 function MyTourCard({ tour }) {
-  console.log(tour);
-  console.log(cities);
   const fleetVehicleType = tour.fleetVehicle.toLowerCase();
   const now = new Date();
 
@@ -51,8 +49,8 @@ function MyTourCard({ tour }) {
         </div>
         <div className="flex justify-between lg:justify-start lg:gap-4">
           <p className="text-[14px] fw-600">
-            {cities[tour?.origin.id].name} به{" "}
-            {cities[tour?.destination.id].name}
+		{cities.find(city => city.id === tour?.origin?.id)?.name ?? "نامشخص"} به{" "}
+		{cities.find(city => city.id === tour?.destination?.id)?.name ?? "نامشخص"}
           </p>
 
           <p className="text-black/50 text-[12px] fw-400">{`. ${toPersianDate(tour.startDate)}`}</p>

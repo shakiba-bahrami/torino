@@ -87,7 +87,7 @@ async function TourDetailsPage({ params }) {
               />
               <div className="flex gap-2 items-center">
                 <span className="text-[24px] lg:text-[28px] text-info fw-600">
-                  {toPersianPrice(tourDetails.price * 1000)}
+                  {toPersianPrice(tourDetails.price)}
                 </span>
                 <p className="text-[10px] lg:text-[14px] text-text-primary/80">
                   تومان

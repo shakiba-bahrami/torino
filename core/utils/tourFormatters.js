@@ -1,14 +1,26 @@
+
 import { travelKind } from "./travelKind";
+import { getTourDuration, toPersianDigits } from "./formatters";
+
 const getTourSummary = (tour) => {
   const date = new Date(tour.startDate);
+
   const month = new Intl.DateTimeFormat("fa-IR-u-ca-persian", {
     month: "long",
     timeZone: "UTC",
   }).format(date);
-  const monthName = `${month} ماه`;
-  const durationDays = `${(new Date(tour.endDate) - new Date(tour.startDate)) / (1000 * 60 * 60 * 24)} روزه`;
 
-  let myTravelKind = travelKind(tour.fleetVehicle);
+  const monthName = `${month} ماه`;
+
+  const duration = getTourDuration(tour.startDate, tour.endDate);
+
+  const durationDays =
+    duration && Number.isFinite(duration.days) && duration.nights >= 0
+      ? `${toPersianDigits(duration.days)} روزه`
+      : "مدت نامشخص";
+
+  const myTravelKind = travelKind(tour.fleetVehicle);
+
   return `${monthName} . ${durationDays} - ${myTravelKind} - ${tour.options[1]} ${tour.options[0]}`;
 };
 

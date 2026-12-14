@@ -3,10 +3,13 @@ import { useQueryClient } from "@tanstack/react-query";
 import { useRouter } from "next/navigation";
 import { setCookie } from "@/core/utils/cookies";
 import { toPersianDigits } from "@/core/utils/formatters";
+import { useRef } from "react";
+import LogoutModal from "./LogoutModal";
 
 function AccountDropdown({ onClose, mobile }) {
   const queryClient = useQueryClient();
   const router = useRouter();
+  const dialogRef = useRef(null);
 
   const handleLogout = () => {
     setCookie("accessToken", "", 0);
@@ -29,13 +32,17 @@ function AccountDropdown({ onClose, mobile }) {
         <li className="h-[35px]">
           <button
             type="button"
-            onClick={handleLogout}
+            onClick={() => dialogRef.current?.showModal()}
             className="text-[#D40000]"
           >
             خروج از حساب کاربری
           </button>
         </li>
       </ul>
+  <LogoutModal
+      dialogRef={dialogRef}
+      onConfirm={handleLogout}
+  />
     </div>
   );
 }
