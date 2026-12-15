@@ -1,3 +1,4 @@
+import { publicAsset } from "@/core/demo/publicAsset";
 import Link from "next/link";
 import Image from "next/image";
 
@@ -5,7 +6,7 @@ function NotFound() {
   return (
     <div className="flex flex-col items-center mt-[20px] relative pb-[100px]">
       <Image
-        src="/images/ErrorTV.png"
+        src={publicAsset("/images/ErrorTV.png")}
         width={644}
         height={644}
         alt="صفحه خطای 404"

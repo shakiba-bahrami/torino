@@ -1,3 +1,4 @@
+import { publicAsset } from "@/core/demo/publicAsset";
 import Image from "next/image";
 import Button from "./atoms/Button";
 
@@ -9,7 +10,7 @@ function EmptyState() {
         توری با این مشخصات پیدا نشد!
       </p>
       <Image
-        src="/images/travel-not-found.svg"
+        src={publicAsset("/images/travel-not-found.svg")}
         alt="توری پیدا نشد"
         width={200}
         height={200}

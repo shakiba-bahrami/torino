@@ -8,7 +8,7 @@ import { HiMiniSpeakerWave } from "react-icons/hi2";
 import { IoCallOutline } from "react-icons/io5";
 
 function NavLinks({ onClose }) {
-  const pathname = usePathname();
+  const pathname = usePathname().replace(/\/+$/, "") || "/";
 
   const links = [
     { href: "/", title: "صفحه اصلی", icon: FaHome },

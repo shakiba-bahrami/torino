@@ -1,3 +1,4 @@
+import { publicAsset } from "@/core/demo/publicAsset";
 import Image from "next/image";
 
 
@@ -6,12 +7,12 @@ function ServerError() {
     <div className="flex flex-col items-center mt-[20px] relative pb-[140px]">
       {/* <img
         className="w-[322px]"
-        src="/images/ErrorLampRobot.png"
+        src={publicAsset("/images/ErrorLampRobot.png")}
         alt="Error Lamp Robot"
       /> */}
 
       <Image
-              src="/images/ErrorLampRobot.png"
+              src={publicAsset("/images/ErrorLampRobot.png")}
               width={644}
               height={644}
               alt="تصویر خطای اتصال به اینترنت"

@@ -4,12 +4,10 @@ import { HiOutlineLocationMarker } from "react-icons/hi";
 import { HiOutlineGlobeAlt } from "react-icons/hi2";
 import SelectField from "./atoms/SelectField";
 import DateRangePicker from "./atoms/DateRangePicker";
-import { useRouter } from "next/navigation";
 import { useSearchParams } from "next/navigation";
 
 function TourSearchSection() {
   const searchParams = useSearchParams();
-  const router = useRouter();
 
   const { register, handleSubmit, setValue, watch } = useForm({
     defaultValues: {
@@ -26,14 +24,15 @@ function TourSearchSection() {
         ([, value]) => value !== undefined && value !== "",
       ),
     );
-    router.push(`/?${new URLSearchParams(filteredData).toString()}`);
+    const query = new URLSearchParams(filteredData).toString();
+    window.history.pushState(null, "", window.location.pathname + (query ? `?${query}` : ""));
   };
 
   const clearFilter = (fieldNames) => {
     const params = new URLSearchParams(searchParams.toString());
     const fields = Array.isArray(fieldNames) ? fieldNames : [fieldNames];
     fields.forEach((field) => params.delete(field));
-    router.push(params.size ? `/?${params.toString()}` : "/");
+    window.history.pushState(null, "", window.location.pathname + (params.size ? `?${params.toString()}` : ""));
   };
 
   return (

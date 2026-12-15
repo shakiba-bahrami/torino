@@ -1,3 +1,4 @@
+import { publicAsset } from "@/core/demo/publicAsset";
 import Button from "@/components/atoms/Button";
 import Image from "next/image";
 
@@ -9,7 +10,7 @@ function EmptyTours() {
           تا به حال توری خریداری نشده!
         </p>
         <Image
-          src="/images/empty-tours.svg"
+          src={publicAsset("/images/empty-tours.svg")}
           alt="توری پیدا نشد"
           width={1301}
           height={1600}

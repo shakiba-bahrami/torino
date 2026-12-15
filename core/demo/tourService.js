@@ -1,9 +1,10 @@
-﻿import fixtures from "./tours.json";
+import fixtures from "./tours.json";
+import { publicAsset } from "./publicAsset";
 
 const DAY = 86400000;
 
 function getTours() {
-  const today = new Date();
+  const today = new Date(`${process.env.NEXT_PUBLIC_DEMO_BUILD_DATE}T00:00:00Z`);
   today.setUTCHours(0, 0, 0, 0);
 
   const firstDate = Math.min(
@@ -14,6 +15,7 @@ function getTours() {
 
   return fixtures.map(tour => ({
     ...tour,
+    image: publicAsset(tour.image),
     startDate: new Date(
       Date.parse(tour.startDate) + offset
     ).toISOString(),

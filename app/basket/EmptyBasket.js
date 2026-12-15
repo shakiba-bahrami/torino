@@ -1,3 +1,4 @@
+import { publicAsset } from "@/core/demo/publicAsset";
 import Button from "@/components/atoms/Button";
 import Image from "next/image";
 
@@ -7,7 +8,7 @@ function EmptyBasket() {
       <div className="w-full  bg-[#28a745]/20 rounded-[12px] p-[20px] my-[20px] items-center">
         <p className="text-center text-black/50">سبد خرید شما خالیست!</p>
         <Image
-          src="/images/empty-basket.svg"
+          src={publicAsset("/images/empty-basket.svg")}
           alt="سبد خالی"
           width={1792}
           height={1495}

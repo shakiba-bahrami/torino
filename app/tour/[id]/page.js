@@ -1,4 +1,5 @@
 import { serverFetch } from "@/core/services/http";
+import fixtures from "@/core/demo/tours.json";
 import {
   getTourDuration,
   toPersianDate,
@@ -14,6 +15,12 @@ import ReserveButton from "@/components/ReserveButton";
 import { cities } from "@/core/constants/cities";
 import { FaRoute } from "react-icons/fa";
 import { FaCalendarAlt } from "react-icons/fa";
+
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return fixtures.map(({ id }) => ({ id }));
+}
 
 async function TourDetailsPage({ params }) {
   const { id } = await params;

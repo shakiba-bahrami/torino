@@ -1,42 +1,26 @@
-import { serverFetch } from "@/core/services/http";
+import { Suspense } from "react";
+import { searchTours } from "@/core/demo/tourService";
 import Banner from "../Banner";
 import TourList from "../TourList/TourList";
 import TourSearchSection from "../TourSearchSection";
-import EmptyState from "../EmptyState";
+import DemoTourResults from "../TourList/DemoTourResults";
 import PhonePurchase from "../PhonePurchase";
 import WhyTorino from "../WhyTorino";
-import ErrorState from "../ErrorState";
 
-async function HomeLayout({ searchParams }) {
-  const params = await searchParams;
-
-  let toursData = [];
-  let hasError = false;
-
-  try {
-    toursData = await serverFetch("/tour", { cache: "no-store" }, params);
-  } catch{
-    hasError = true;
-  }
-
+function HomeLayout() {
   return (
     <div>
       <Banner />
-      <TourSearchSection />
-
-      {hasError ? (
-        <ErrorState />
-      ) : !toursData.length ? (
-        <EmptyState />
-      ) : (
-        <TourList toursData={toursData} />
-      )}
-
+      <Suspense fallback={<div className="min-h-[70px]" aria-hidden="true" />}>
+        <TourSearchSection />
+      </Suspense>
+      <Suspense fallback={<TourList toursData={searchTours()} />}>
+        <DemoTourResults />
+      </Suspense>
       <PhonePurchase />
       <WhyTorino />
     </div>
   );
 }
-
 
 export default HomeLayout;

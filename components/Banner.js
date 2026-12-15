@@ -1,10 +1,11 @@
+import { publicAsset } from "@/core/demo/publicAsset";
 import Image from "next/image";
 
 function Banner() {
   return (
     <section className="relative w-screen right-1/2 translate-x-1/2 max-w-[1440px]">
       <Image
-        src="/images/banner.png"
+        src={publicAsset("/images/banner.png")}
         width={2732}
         height={721}
         alt="تصویر بنر وبسایت"

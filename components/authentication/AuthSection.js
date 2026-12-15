@@ -1,4 +1,5 @@
 "use client";
+import { publicAsset } from "@/core/demo/publicAsset";
 import { GoChevronDown } from "react-icons/go";
 import { toPersianDigits } from "@/core/utils/formatters";
 import { IoPerson } from "react-icons/io5";
@@ -17,7 +18,7 @@ function AuthSection({ setIsLoginOpen }) {
           <div className="md:hidden mt-[10px]">
             <button type="button" onClick={() => setIsLoginOpen(true)}>
               <img
-                src="/icons/login.svg"
+                src={publicAsset("/icons/login.svg")}
                 alt="ورود یا ثبت نام"
                 className="w-[40px] h-auto"
               />

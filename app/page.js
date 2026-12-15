@@ -1,5 +1,5 @@
 import HomeLayout from "@/components/containers/HomeLayout";
 
-export default function Home({searchParams }) {
-  return <HomeLayout searchParams={searchParams } />;
+export default function Home() {
+  return <HomeLayout />;
 }

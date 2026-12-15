@@ -1,3 +1,4 @@
+import { publicAsset } from "@/core/demo/publicAsset";
 function Footer() {
   return (
     <footer className="w-full text-[#282828]">
@@ -31,7 +32,7 @@ function Footer() {
         <div className="flex w-full flex-col items-center gap-5 lg:flex-col lg:justify-between lg:w-auto lg:items-end lg:gap-6 md:flex-col ">
           <div className="flex shrink-0 flex-col items-center sm:items-start lg:items-end">
             <img
-              src="/images/torino.png"
+              src={publicAsset("/images/torino.png")}
               alt="Torino"
               className="h-auto w-[clamp(110px,9vw,130px)]"
             />
@@ -43,27 +44,27 @@ function Footer() {
 
           <div className="flex flex-row-reverse flex-wrap  items-center justify-center gap-x-3 gap-y-3 sm:justify-end">
             <img
-              src="/images/TrustBadges/ecunion.png"
+              src={publicAsset("/images/TrustBadges/ecunion.png")}
               alt="ecunion"
               className="h-auto w-[clamp(40px,4.72vw,68px)] object-contain"
             />
             <img
-              src="/images/TrustBadges/samandehi.png"
+              src={publicAsset("/images/TrustBadges/samandehi.png")}
               alt="samandehi"
               className="h-auto w-[clamp(40px,4.72vw,68px)] object-contain"
             />
             <img
-              src="/images/TrustBadges/airline.png"
+              src={publicAsset("/images/TrustBadges/airline.png")}
               alt="airline"
               className="h-auto w-[clamp(40px,4.72vw,68px)] object-contain"
             />
             <img
-              src="/images/TrustBadges/state-airline.png"
+              src={publicAsset("/images/TrustBadges/state-airline.png")}
               alt="state-airline"
               className="h-auto w-[clamp(40px,4.72vw,68px)] object-contain"
             />
             <img
-              src="/images/TrustBadges/passenger-rights.png"
+              src={publicAsset("/images/TrustBadges/passenger-rights.png")}
               alt="passenger-rights"
               className="h-auto w-[clamp(40px,4.72vw,68px)] object-contain"
             />

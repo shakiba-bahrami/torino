@@ -8,7 +8,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { useEffect } from "react";
 
 function ProfileLayout({ children }) {
-  const pathname = usePathname();
+  const pathname = usePathname().replace(/\/+$/, "") || "/";
   const router = useRouter();
 
   useEffect(() => {

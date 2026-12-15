@@ -1,3 +1,4 @@
+import { publicAsset } from "@/core/demo/publicAsset";
 import { toPersianDigits } from "@/core/utils/formatters";
 import Image from "next/image";
 import Link from "next/link";
@@ -8,7 +9,7 @@ function PhonePurchase() {
       <div className="overflow-visible relative md:mt-[80px] lg:flex lg:border lg:border-black/25 lg:rounded-xl ">
         <div className="bg-primary w-full h-[128px] lg:h-[250px] rounded-t-lg border border-black/25 border-b-0 overflow-visible lg:flex-3 lg:border-0 lg:rounded-tl-none lg:rounded-br-xl lg:pr-[40px]">
           <Image
-            src="/images/phone-operator.svg"
+            src={publicAsset("/images/phone-operator.svg")}
             alt="خرید تلفنی"
             width={390}
             height={316}

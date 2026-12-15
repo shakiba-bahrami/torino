@@ -1,3 +1,4 @@
+import { publicAsset } from "@/core/demo/publicAsset";
 import { toPersianDigits } from "@/core/utils/formatters";
 import TourSlider from "./TourSlider";
 import { BsFillQuestionOctagonFill } from "react-icons/bs";
@@ -38,7 +39,7 @@ function WhyTorino() {
       <div className="py-[30px] lg:flex lg:items-center lg:justify-between lg:gap-4 lg:pt-0">
         <div className="mb-[30px] flex items-center justify-center gap-4 lg:mb-0 lg:flex-1 lg:gap-[clamp(8px,1.2vw,17px)]">
           <img
-            src="/images/whyTorino/1.png"
+            src={publicAsset("/images/whyTorino/1.png")}
             alt=""
             className="w-[clamp(75px,9vw,121px)] shrink-0"
           />
@@ -54,7 +55,7 @@ function WhyTorino() {
 
         <div className="mb-[30px] flex items-center justify-center gap-4 md:mb-0 lg:flex-1 lg:gap-[clamp(8px,1.2vw,17px)]">
           <img
-            src="/images/whyTorino/2.png"
+            src={publicAsset("/images/whyTorino/2.png")}
             alt=""
             className="w-[clamp(75px,9vw,121px)] shrink-0"
           />
@@ -69,7 +70,7 @@ function WhyTorino() {
 
         <div className="mb-[30px] flex items-center justify-center gap-4 lg:mb-0 lg:flex-1 lg:gap-[clamp(8px,1.2vw,17px)]">
           <img
-            src="/images/whyTorino/3.png"
+            src={publicAsset("/images/whyTorino/3.png")}
             alt=""
             className="w-[clamp(75px,9vw,121px)] shrink-0"
           />
