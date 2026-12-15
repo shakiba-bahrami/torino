@@ -4,6 +4,28 @@ Torino is a responsive online travel booking platform that allows users to explo
 
 The application is built with Next.js and provides a user-friendly interface with Persian (RTL) support.
 
+## Live Demo
+
+**[Try Torino Online](https://shakiba-bahrami.github.io/torino/)**
+
+Explore the complete frontend experience without installing a backend server.
+
+### Demo Credentials
+
+- Mobile number: `09120000000`
+- Verification code: `123456`
+
+The live demo uses a simulated API, synthetic data, browser local storage, and static export hosted on GitHub Pages.
+
+Authentication, bookings, and payments are simulated. Please do not enter real personal or banking information.
+
+### Repository Branches
+
+- `main`: Original frontend connected to a separate backend API.
+- `demo`: Standalone portfolio demo deployed through GitHub Actions.
+
+Tour dates in the live demo are generated at build time.
+
 ## Screenshots
 
 ### Home
@@ -26,8 +48,8 @@ The application is built with Next.js and provides a user-friendly interface wit
 
 ### Tour Details
 
-![Tour Details Mobile](public/screenshots/tourDetails-mobile.png)
-![Tour Details Desktop](public/screenshots/tourDetails-desktop.png)
+![Tour Details Mobile](public/screenshots/tourDtails-mobile.png)
+![Tour Details Desktop](public/screenshots/tourDtails-desktop.png)
 
 ## Features
 
