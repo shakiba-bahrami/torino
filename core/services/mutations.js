@@ -25,8 +25,14 @@ export const useCheckOtp = () => {
 };
 
 export const useAddToBasket = () => {
+  const queryClient = useQueryClient();
   const mutationFn = (id) => api.put(`basket/${id}`);
-  return useMutation({ mutationFn });
+  return useMutation({
+    mutationFn,
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["basket"] });
+    }
+  });
 };
 
 export const useAddUserData = () => {
@@ -47,6 +53,9 @@ export const useAddOrder = () => {
     queryClient.setQueryData(["basket"], {
       data: null,
     });
+
+    queryClient.invalidateQueries({ queryKey: ["user-tours"] });
+    queryClient.invalidateQueries({ queryKey: ["user-transactions"] });
 
     queryClient.invalidateQueries({
       queryKey: ["user-data"],

@@ -1,9 +1,10 @@
 import { getNewTokens } from "@/core/services/authService";
 import { getCookie, setCookie } from "@/core/utils/cookies";
 import axios from "axios";
+import { demoAdapter } from "@/core/demo/demoAdapter";
 
 const api = axios.create({
-  baseURL: process.env.NEXT_PUBLIC_BASE_URL,
+  adapter: demoAdapter,
 });
 
 api.interceptors.request.use(

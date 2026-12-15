@@ -55,7 +55,7 @@ function TransactionsPage() {
 
               <td className="hidden lg:table-cell">
                 {transaction?.type === "Purchase"
-                  ? "پرداخت شده"
+                  ? "پرداخت آزمایشی"
                   : "در انتظار پرداخت"}
               </td>
 

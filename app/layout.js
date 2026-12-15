@@ -18,6 +18,9 @@ export default function RootLayout({ children }) {
       <body className={`${yekanBakh.variable} min-h-screen flex flex-col `}>
         <TanstackQueryProvider>
           <AuthModalProvider>
+            <aside id="demo-notice" className="w-full bg-amber-50 px-4 py-2 text-center text-xs text-amber-900 md:text-sm">
+              نسخه آزمایشی تورینو | رزرو و پرداخت واقعی نیست. لطفاً اطلاعات شخصی یا بانکی واقعی وارد نکنید.
+            </aside>
             <Container>
               <main className="flex flex-1 flex-col">{children}</main>
               <Footer />

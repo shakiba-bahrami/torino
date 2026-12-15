@@ -85,7 +85,7 @@ function BankInfo() {
           className="grid grid-cols-1 gap-4 p-[20px] border border-black/20 rounded-[10px] lg:grid-cols-3"
         >
           <h4 className="text-[15px] fw-500 lg:col-span-3">
-            ویرایش اطلاعات حساب بانکی
+            ویرایش اطلاعات بانکی آزمایشی
           </h4>
 
           <div className="min-w-0">

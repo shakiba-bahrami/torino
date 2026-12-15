@@ -72,7 +72,7 @@ function CheckOtpForm({ setStep, mobile, setMobile, code, setIsLoginOpen }) {
         </h4>
 
         <label className="mt-[17px] text-[clamp(14px,1.12vw,16px)] fw-400">
-          کد تایید به شماره {toPersianDigits(mobile)} ارسال شد
+          کد ورود آزمایشی در اعلان نمایش داده شده است.
         </label>
 
         <div dir="ltr" className="mt-[21px]">

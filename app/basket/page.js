@@ -86,6 +86,9 @@ function BasketPage() {
         <div className="w-full bg-white flex flex-col justify-center items-center lg:border lg:border-black/20 lg:rounded-[10px] lg:grid lg:grid-cols-[3fr_1fr] lg:gap-4 lg:items-stretch lg:bg-[#F3F3F3] lg:border-none">
           <div className="border border-black/20 rounded-[10px] p-[20px] mt-[20px] md:mt-[35px] w-full md:w-[640px] lg:mt-0 lg:m-0 lg:w-auto lg:bg-white lg:p-[20px]">
             <h4 className="text-[24px] fw-400">مشخصات مسافر</h4>
+            <p className="text-sm text-gray-500 mt-2">
+              نسخه آزمایشی؛ لطفا اطلاعات واقعی وارد نکنید.
+            </p>
 
             <form id="basket-form" onSubmit={handleSubmit(onSubmit)}>
               <div className="lg:grid lg:grid-cols-3 lg:gap-x-3">
@@ -204,7 +207,7 @@ function BasketPage() {
               disabled={isPending}
               className="w-full h-[56px] rounded-[10px] !text-[24px] !fw-400 bg-primary text-white"
             >
-              ثبت و خرید نهایی
+              ثبت خرید آزمایشی
             </button>
           </div>
         </div>

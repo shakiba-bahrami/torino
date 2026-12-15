@@ -1,17 +1,23 @@
+import { searchTours, getTourById } from "@/core/demo/tourService";
+
 export const serverFetch = async (
   endpoint,
   cache = { cache: "force-cache" },
-  searchParams,
+  searchParams
 ) => {
-  let url = process.env.NEXT_PUBLIC_BASE_URL;
-  if (endpoint) url += endpoint;
-  if (searchParams)
-    url += `${url.includes("?") ? "&" : "?"}${new URLSearchParams(searchParams).toString()}`;
-  const res = await fetch(`${url}`, cache);
-  if (!res.ok) {
-    throw new Error(`Request failed: ${res.status}`);
+  if (endpoint === "/tour") {
+    return searchTours(searchParams);
   }
-  const json = await res.json();
 
-  return json;
+  if (endpoint?.startsWith("/tour/")) {
+    const tour = getTourById(endpoint.split("/").pop());
+
+    if (!tour) {
+      throw new Error("Tour not found");
+    }
+
+    return tour;
+  }
+
+  throw new Error(`Unknown demo endpoint: ${endpoint}`);
 };

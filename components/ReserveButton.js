@@ -19,7 +19,7 @@ function ReserveButton({ className, id }) {
     if (isAuthenticated) {
       mutate(id, {
         onSuccess: (res) => {
-          toast.success(res.message);
+          toast.success(res.data.message);
           router.push("/basket");
         },
         onError: (error) => {

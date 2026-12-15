@@ -51,12 +51,12 @@ function SendOtpForm({ setStep, setMobile, mobile, setCode, setIsLoginOpen }) {
           htmlFor="phoneInput"
           className="text-[#000000] fw-300 text-[16px]"
         >
-          شماره موبایل خود را وارد کنید
+          شماره آزمایشی ۰۹۱۲۰۰۰۰۰۰۰ را وارد کنید
         </label>
         <input
           autoFocus
           type="text"
-          placeholder="۰۹۱۲***۴۲۵۳"
+          placeholder="09120000000"
           dir="ltr"
           id="phoneInput"
           value={mobile}
@@ -68,7 +68,7 @@ function SendOtpForm({ setStep, setMobile, mobile, setCode, setIsLoginOpen }) {
           className="bg-primary w-full h-[54px] rounded-[6px]  text-white !text-[18px] mt-[41px] disabled:opacity-50 disabled:cursor-not-allowed"
           disabled={isPending}
         >
-          {isPending ? "در حال ارسال..." : "ارسال کد تایید"}
+          {isPending ? "در حال ارسال..." : "دریافت کد آزمایشی"}
         </button>
       </form>
     </div>
